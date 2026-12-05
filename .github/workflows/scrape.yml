@@ -10,7 +10,10 @@ on:
 jobs:
   # Scrape UUP Dump data / 抓取 UUP Dump 数据
   scrape:
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.56.x has no chromium build for ubuntu26.04-x64,
+    # which ubuntu-latest switched to around 2026-10-29.
+    # 固定 24.04：ubuntu-latest 已升级到 26.04，Playwright 1.56.1 无对应 Chromium 构建。
+    runs-on: ubuntu-24.04
     steps:
       # Checkout code / 检出代码
       - name: Checkout
