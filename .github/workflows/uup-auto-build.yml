@@ -19,9 +19,14 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.9 # Pinned: unpinned `npm i -g pnpm` now pulls v12
+          run_install: false
+
       - name: Install Dependencies
         run: |
-          npm install -g pnpm
           cd builder
           pnpm install
 
@@ -48,9 +53,14 @@ jobs:
       with:
         node-version: '20'
 
+    - name: Install pnpm
+      uses: pnpm/action-setup@v4
+      with:
+        version: 10.34.9 # Pinned: unpinned `npm i -g pnpm` now pulls v12
+        run_install: false
+
     - name: Install Dependencies
       run: |
-        npm install -g pnpm
         cd builder
         pnpm install
 
